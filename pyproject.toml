@@ -1,0 +1,16 @@
+[project]
+name = "sessinc"
+version = "0.1.0"
+description = "a tool to help penetration testers quickly launch php session file inclusion attacks"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "exploit-utils>=0.2.0",
+]
+
+[project.scripts]
+sessinc = "sessinc:main"
+
+[build-system]
+requires = ["uv_build>=0.9.10,<0.10.0"]
+build-backend = "uv_build"
