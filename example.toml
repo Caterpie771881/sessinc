@@ -1,7 +1,7 @@
 [vuln]
 # 存在文件包含漏洞的参数
 arg = "path"
-# 参数所在位置，可选: params, headers, cookies, body
+# 参数所在位置，可选: params, headers, cookies, data
 field = "params"
 
 # 配置请求报文所需的额外参数
@@ -14,7 +14,7 @@ method = "GET"
 
 [request.cookies]
 
-[request.body]
+[request.data]
 
 [upload]
 # 文件上传的线程数

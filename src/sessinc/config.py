@@ -8,14 +8,14 @@ class SessincConfig(BaseModel):
 
     class Vuln(BaseModel):
         arg: str
-        field: Literal["params", "headers", "cookies", "body"] = "params"
+        field: Literal["params", "headers", "cookies", "data"] = "params"
 
     class Request(BaseModel):
         method: str = "GET"
         params: dict[str, str] = {}
         headers: dict[str, str] = {}
         cookies: dict[str, str] = {}
-        body: dict[str, str] = {}
+        data: dict[str, str] = {}
 
     class Upload(BaseModel):
         threads: int = 1
