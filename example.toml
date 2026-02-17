@@ -1,0 +1,39 @@
+[vuln]
+# 存在文件包含漏洞的参数
+arg = "path"
+# 参数所在位置，可选: params, headers, cookies, body
+field = "params"
+
+# 配置请求报文所需的额外参数
+[request]
+method = "GET"
+
+[request.params]
+
+[request.headers]
+
+[request.cookies]
+
+[request.body]
+
+[upload]
+# 文件上传的线程数
+threads = 1
+# 文件上传时上传的文件大小, 单位为 kb
+size = 10
+# 当文件上传的速度小于该值时, 放弃任务; 单位: 次/s
+lowest_speed = 0
+
+[include]
+# 文件包含的线程数
+threads = 10
+# 文件包含最大尝试次数, 设置为 -1 则无限尝试
+max_try = -1
+# 当文件包含的速度小于该值时, 放弃任务; 单位: 次/s
+lowest_speed = 0
+
+[session]
+# session 存储位置, 默认为 `/tmp`; 当需要进行目录穿越时, 在这里指定穿越格式, 如 `../../tmp`
+save_path = "/tmp"
+# 插入 session 文件的 php 命令
+command = "phpinfo();"
