@@ -36,4 +36,4 @@ lowest_speed = 0
 # session 存储位置, 默认为 `/tmp`; 当需要进行目录穿越时, 在这里指定穿越格式, 如 `../../tmp`
 save_path = "/tmp"
 # 插入 session 文件的 php 命令
-command = "phpinfo();"
+command = "print(php_uname());"

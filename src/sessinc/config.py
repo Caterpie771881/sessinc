@@ -38,7 +38,7 @@ class SessincConfig(BaseModel):
     session: Session = Session()
 
 
-config: SessincConfig
+config: SessincConfig = None  # type: ignore
 
 
 def set_config(options: dict):
