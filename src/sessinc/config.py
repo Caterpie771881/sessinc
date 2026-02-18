@@ -29,6 +29,7 @@ class SessincConfig(BaseModel):
 
     class Session(BaseModel):
         save_path: str = "/tmp"
+        crossing_depth: int = 0
         command: str = ""
 
     vuln: Vuln
@@ -38,10 +39,7 @@ class SessincConfig(BaseModel):
     session: Session = Session()
 
 
-config: SessincConfig = None  # type: ignore
-
-
-def set_config(options: dict):
+def load_config(options: dict) -> SessincConfig:
     global config
     SessincConfig.model_validate(options)
-    config = SessincConfig(**options)
+    return SessincConfig(**options)
