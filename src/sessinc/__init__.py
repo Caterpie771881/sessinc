@@ -46,10 +46,15 @@ def get_args() -> argparse.Namespace:
         action="version",
         version=f"SessInc v{__version__}",
     )
-    # TODO: 补充 help
-    parser.add_argument("--vuln-arg", "-va", help="")
-    parser.add_argument("--vuln-field", "-vf", help="")
-    parser.add_argument("--config", help="")
+    parser.add_argument(
+        "--vuln-arg", "-va", help="file include vulnerability parameters"
+    )
+    parser.add_argument(
+        "--vuln-field",
+        "-vf",
+        help="vuln parameter location (params | headers | cookies | data)",
+    )
+    parser.add_argument("--config", help="load config file")
     parser.load_args(
         [
             exp.args.URL,
@@ -105,8 +110,8 @@ def include(target: str, keyword: str, request_config: SessincConfig.Request) ->
 
             if keyword in resp.text and event.is_set():
                 event.clear()
-                log.ok("session 文件包含成功")
-                log.info(f"返回内容:\n{resp.text}")
+                log.ok("!!! SESSION FILE INCLUDE SUCCESS !!!")
+                log.info(f"response:\n{resp.text}")
                 reporter.success.add(target)
 
             include_count += 1
@@ -131,7 +136,7 @@ def monitor(target: str) -> None:
     while event.is_set():
         for _ in range(5):
             if not event.is_set():
-                break
+                return
             time.sleep(1)
 
         upload_speed = (upload_count - pre_upload_count) / 5
@@ -140,8 +145,8 @@ def monitor(target: str) -> None:
         pre_include_count = include_count
 
         log.info(
-            f"已完成上传: {upload_count} 次, 速率: {upload_speed:.1f}/s; "
-            f"已尝试包含: {include_count} 次, 速率: {include_speed:.1f}/s"
+            f"upload: {upload_count} times, speed: {upload_speed:.1f}/s; "
+            f"include: {include_count} times, speed: {include_speed:.1f}/s"
         )
 
         if (
@@ -149,7 +154,7 @@ def monitor(target: str) -> None:
             or include_speed < config.include.lowest_speed
         ) and event.is_set():
             event.clear()
-            log.warn(f"{target} - 上传或包含速率过慢, 放弃任务")
+            log.warn(f"{target} - too slow, giving up attack")
             reporter.slow.add(target)
             break
 

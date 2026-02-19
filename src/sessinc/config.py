@@ -40,6 +40,5 @@ class SessincConfig(BaseModel):
 
 
 def load_config(options: dict) -> SessincConfig:
-    global config
     SessincConfig.model_validate(options)
     return SessincConfig(**options)
