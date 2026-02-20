@@ -6,18 +6,26 @@
 
 # 安装
 
-## 通过 pip 安装
+通过 pip 安装
 
 ```sh
 pip install sessinc
 ```
 
-## 从源码安装
+通过 uv 安装
+
+```sh
+uv tool install sessinc
+uvx sessinc --version
+```
+
+从源码安装
 
 ```sh
 git clone https://github.com/Caterpie771881/sessinc
 cd sessinc
-uv install
+uv tool install .
+uvx sessinc --version
 ```
 
 # 主要功能
@@ -31,8 +39,6 @@ uv install
 支持导入目标列表文件, 批量攻击并生成报告
 
 通过调整参数可以高效率地完成大量目标的扫描
-
-# 使用说明
 
 # 使用示例
 
