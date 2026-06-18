@@ -75,7 +75,7 @@ __kubio-site-edit-iframe-preview = "true"
 Referer = "https://target/"
 
 [session]
-save_path = "../../../../../../../../tmp/"
+crossing_depth = 8
 ```
 
 ```sh
